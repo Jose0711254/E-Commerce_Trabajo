@@ -17,4 +17,4 @@ export interface ItemCarrito {
     cantidad: number;
 }
 
-type PaginaActual = 'inicio' | 'productos' | 'detalle' | 'carrito';
+export type PaginaActual = 'inicio' | 'productos' | 'detalle' | 'carrito';

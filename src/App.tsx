@@ -1,6 +1,12 @@
-import React, { useState } from 'react';
-import productosData from './data/productos.json'
-import './App.css'
+import { useState } from 'react';
+import productosData from './data/productos.json';
+import { Producto, ItemCarrito, PaginaActual } from './types';
+import Navbar from './components/Navbar';
+import Inicio from './components/Inicio';
+import Productos from './components/Productos';
+import Detalle from './components/Detalle';
+import Carrito from './components/Carrito';
+import './App.css';
 
 
 
@@ -8,11 +14,6 @@ export default function App() {
     const [pagina, setPagina] = useState<PaginaActual>('inicio');
     const [productoSeleccionado, setProductoSeleccionado] = useState<Producto | null>(null);
     const [carrito, setCarrito] = useState<ItemCarrito[]>([]);
-
-    const [textoInput, setTextoInput] = useState<string>('');
-    const [consultaBusqueda, setConsultaBusqueda] = useState<string>('');
-    const [paginaActual, setPaginaActual] = useState<number>(1);
-    const productosPorPagina = 6;
 
     const productos: Producto[] = productosData;
 
@@ -22,27 +23,16 @@ export default function App() {
         window.scrollTo(0, 0);
     };
 
-    const manejarBusqueda = (e: React.FormEvent) => {
-        e.preventDefault();
-        setConsultaBusqueda(textoInput.trim());
-        setPaginaActual(1);
-    };
-
     const anadirAlCarrito = (prod: Producto) => {
-        setCarrito((carritoAnterior) => {
-            const existe = carritoAnterior.find((item) => item.producto.id === prod.id);
+        setCarrito((anterior) => {
+            const existe = anterior.find((item) => item.producto.id === prod.id);
             if (existe) {
-                return carritoAnterior.map((item) =>
-                    item.producto.id === prod.id
-                        ? { ...item, cantidad: item.cantidad + 1 }
-                        : item
+                return anterior.map((item) =>
+                    item.producto.id === prod.id ? { ...item, cantidad: item.cantidad + 1 } : item
                 );
-            } else {
-                return [...carritoAnterior, { producto: prod, cantidad: 1 }];
             }
+            return [...anterior, { producto: prod, cantidad: 1 }];
         });
-        alert(`¡"\${prod.nombre}" se ha añadido al carrito!`);
+        alert(`¡"${prod.nombre}" se ha añadido al carrito!`);
     };
-
-
 }
