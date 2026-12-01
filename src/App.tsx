@@ -3,7 +3,7 @@ import productosData from './data/productos.json';
 import { Producto, ItemCarrito, PaginaActual } from './types';
 import Navbar from './components/Navbar';
 import Inicio from './components/Inicio';
-import Productos from './components/Productos';
+import Productos from './components/Producto';
 import Detalle from './components/Detalle';
 import Carrito from './components/Carrito';
 import './App.css';
