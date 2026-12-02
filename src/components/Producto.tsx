@@ -59,6 +59,65 @@ export default function Productos({ productos, irADetalle, anadirAlCarrito }: Pr
     };
 
 
+    return (
+        <div>
+            <h1 className="h2 mb-3">Catálogo de Productos</h1>
+            <form onSubmit={manejarBusqueda} className="card card-body shadow-sm mb-4">
+                <div className="row g-2">
+                    <div className="col-12 col-md-8">
+                        <input
+                            type="text"
+                            className="form-control"
+                            placeholder="Buscar por nombre o descripción (ej. Mario, RPG, mundo abierto...)"
+                            value={textoInput}
+                            onChange={(e) => setTextoInput(e.target.value)}
+                        />
+                    </div>
+                    <div className="col-12 col-md-4 d-flex gap-2">
+                        <button type="submit" className="btn btn-primary flex-grow-1">🔍 Buscar</button>
+                        {consultaBusqueda && (
+                            <button type="button" className="btn btn-outline-secondary" onClick={limpiarBusqueda}>Limpiar</button>
+                        )}
+                    </div>
+                </div>
+                {consultaBusqueda && (
+                    <div className="mt-2 small text-muted">
+                        Mostrando resultados para: <strong>"{consultaBusqueda}"</strong> ({productosFiltrados.length} encontrados)
+                    </div>
+                )}
+            </form>
 
-    return
+            {renderPaginacion()}
+
+            {productosPaginados.length === 0 ? (
+                <div className="alert alert-warning text-center my-4">
+                    No se han encontrado productos que coincidan con tu búsqueda.
+                </div>
+            ) : (
+                <div className="row g-4 my-1">
+                    {productosPaginados.map((prod) => (
+                        <div key={prod.id} className="col-12 col-sm-6 col-lg-4">
+                            <div className="card card-producto shadow-sm">
+                                <img src={prod.imagen} alt={prod.nombre} className="card-img-top card-img-producto" />
+                                <div className="card-body card-producto-body">
+                                    <span className="badge bg-secondary align-self-start mb-2">{prod.plataforma}</span>
+                                    <h5 className="card-title">{prod.nombre}</h5>
+                                    <p className="card-text text-muted small flex-grow-1">{prod.descripcion}</p>
+                                    <div className="d-flex justify-content-between align-items-center mt-3 pt-2 border-top">
+                                        <span className="fs-5 fw-bold text-primary">{prod.precio.toFixed(2)} €</span>
+                                        <div className="d-flex gap-2">
+                                            <button className="btn btn-outline-secondary btn-sm" onClick={() => irADetalle(prod)}>Detalles</button>
+                                            <button className="btn btn-primary btn-sm" onClick={() => anadirAlCarrito(prod)}>+ Carrito</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    ))}
+                </div>
+            )}
+
+            {renderPaginacion()}
+        </div>
+    );
 }
