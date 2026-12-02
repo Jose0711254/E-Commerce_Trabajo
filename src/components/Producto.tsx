@@ -50,13 +50,15 @@ export default function Productos({ productos, irADetalle, anadirAlCarrito }: Pr
                             <button className='page-link' onClick={() => setPaginaActual(num)}>{num}</button>
                         </li>
                     ))}
-                    <li className={`page-item ${paginaActual === totalPaginas ? 'disabled' : ''}`}></li>
-                    <button className='page-link' onClick={() => setPaginaActual(paginaActual + 1)}>Siguiente</button>
-                </li>
-            </ul>
+                    <li className={`page-item ${paginaActual === totalPaginas ? 'disabled' : ''}`}>
+                        <button className='page-link' onClick={() => setPaginaActual(paginaActual + 1)}>Siguiente</button>
+                    </li>
+                </ul>
             </nav >
         );
-};
+    };
 
-return
+
+
+    return
 }
