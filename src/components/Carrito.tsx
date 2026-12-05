@@ -66,7 +66,47 @@ export default function Carrito({
                             className="btn btn-outline-secondary"
                             onClick={() => cambiarCantidad(item.producto.id, -1)}
                             disabled={item.cantidad <= 1}
-                          ></button>
-                          
+                          >
+                            -
+                          </button>
+                          <span className="btn btn-light disabled fw-bold text-dark">{item.cantidad}</span>
+                          <button
+                            className="btn btn-outline-secondary"
+                            onClick={() => cambiarCantidad(item.producto.id, 1)}
+                          >
+                            +
+                          </button>
+                        </div>
+                      </td>
+                      <td className="fw-bold">{(item.producto.precio * item.cantidad).toFixed(2)} €</td>
+                      <td className="text-end">
+                        <button
+                          className="btn btn-outline-danger btn-sm"
+                          onClick={() => eliminarDelCarrito(item.producto.id, item.producto.nombre)}
+                        >
+                          🗑️ Eliminar
+                        </button>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
 
-  }
+            <div className="d-flex flex-column flex-md-row justify-content-between align-items-center border-top pt-3 mt-3 gap-3">
+              <button className="btn btn-danger" onClick={vaciarCarrito}>Vaciar todo el carrito</button>
+              <div className="d-flex align-items-center gap-4">
+                <div className="fs-4">
+                  Precio Total: <strong className="text-primary">{precioTotal.toFixed(2)} €</strong>
+                </div>
+                <button className="btn btn-success btn-lg" onClick={() => alert('¡Pedido realizado con éxito! (Simulación)')}>
+                  Finalizar Compra
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
