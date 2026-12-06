@@ -35,4 +35,29 @@ export default function App() {
         });
         alert(`¡"${prod.nombre}" se ha añadido al carrito!`);
     };
+
+    const cambiarCantidad = (idProducto: number, cambio: number) => {
+        setCarrito((anterior) =>
+            anterior.map((item) =>
+                item.producto.id === idProducto
+                    ? { ...item, cantidad: Math.max(1, item.cantidad + cambio) }
+                    : item
+            )
+        );
+    };
+
+    const eliminarDelCarrito = (idProducto: number, nombreProducto: string) => {
+        if (window.confirm(`¿Estás seguro de que quieres eliminar "${nombreProducto}" del carrito?`)) {
+            setCarrito((anterior) => anterior.filter((item) => item.producto.id !== idProducto));
+        }
+    };
+
+    const vaciarCarrito = () => {
+        if (window.confirm('¿Estás seguro de que deseas vaciar todos los productos del carrito?')) {
+            setCarrito([]);
+        }
+    };
+
+    const totalUnidadesCarrito = carrito.reduce((acc, item) => acc + item.cantidad, 0);
+    const precioTotalCarrito = carrito.reduce((acc, item) => acc + item.producto.precio * item.cantidad, 0);
 }
