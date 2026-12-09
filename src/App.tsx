@@ -60,4 +60,25 @@ export default function App() {
 
     const totalUnidadesCarrito = carrito.reduce((acc, item) => acc + item.cantidad, 0);
     const precioTotalCarrito = carrito.reduce((acc, item) => acc + item.producto.precio * item.cantidad, 0);
+
+    return (
+        <div className="d-flex flex-column min-vh-100">
+            <Navbar pagina={pagina} setPagina={setPagina} totalUnidades={totalUnidadesCarrito} />
+
+            <main className="container my-4 flex-grow-1">
+                {pagina === 'inicio' && (
+                    <Inicio productos={productos} setPagina={setPagina} irADetalle={irADetalle} />
+                )}
+
+                {pagina === 'productos' && (
+                    <Productos productos={productos} irADetalle={irADetalle} anadirAlCarrito={anadirAlCarrito} />
+                )}
+
+                {pagina === 'detalle' && productoSeleccionado && (
+                    <Detalle producto={productoSeleccionado} setPagina={setPagina} anadirAlCarrito={anadirAlCarrito} />
+                )}
+
+            </main>
+        </div>
+    );
 }
