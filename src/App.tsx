@@ -76,9 +76,23 @@ export default function App() {
 
                 {pagina === 'detalle' && productoSeleccionado && (
                     <Detalle producto={productoSeleccionado} setPagina={setPagina} anadirAlCarrito={anadirAlCarrito} />
+                )}{pagina === 'carrito' && (
+                    <Carrito
+                        carrito={carrito}
+                        setPagina={setPagina}
+                        cambiarCantidad={cambiarCantidad}
+                        eliminarDelCarrito={eliminarDelCarrito}
+                        vaciarCarrito={vaciarCarrito}
+                        precioTotal={precioTotalCarrito}
+                    />
                 )}
-
             </main>
+
+            <footer className="bg-dark text-white text-center py-3 mt-auto">
+                <div className="container small">
+                    © 2026 GameShop DAW - Aplicación Web con React, TypeScript y Bootstrap 5
+                </div>
+            </footer>
         </div>
     );
 }
