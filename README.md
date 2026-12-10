@@ -33,6 +33,17 @@ Aplicación web de comercio electrónico desarrollada con **React**, **TypeScrip
 
 ---
 
+## 🎮 Ejecución de la Aplicación Web
+Para iniciar la aplicación en entorno local, deben ejecutarse los siguientes comandos desde la raíz del proyecto:
+
+```bash
+npm install
+npm run dev
+
+Si no funciona el npm run dev, se debe ejecutar npm.cmd run dev
+
+
+
 ## 📁 Arquitectura y organización del proyecto
 
 Los datos de catálogo y los recursos gráficos residen dentro del propio proyecto (sin depender de un backend externo en esta fase)[cite: 7]:
