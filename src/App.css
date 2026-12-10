@@ -92,14 +92,70 @@ body {
     border-color: rgba(148, 163, 184, 0.15);
 }
 
-/* Tabla del carrito adaptada al tema oscuro */
-.table {
-    color: #f1f5f9;
-    --bs-table-bg: transparent;
-    --bs-table-border-color: rgba(148, 163, 184, 0.15);
+/* Paginación moderna estilo oscuro */
+.pagination {
+    gap: 0.45rem;
+    align-items: center;
 }
 
-.table-light {
-    --bs-table-bg: #0f172a;
-    color: #cbd5e1;
+.pagination .page-item .page-link {
+    background-color: #1e293b;
+    color: #e2e8f0;
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    border-radius: 0.65rem !important;
+    padding: 0.5rem 0.95rem;
+    font-weight: 500;
+    transition: all 0.2s ease;
+    box-shadow: none;
+}
+
+.pagination .page-item .page-link:hover {
+    background-color: #334155;
+    color: #ffffff;
+    border-color: #6366f1;
+    transform: translateY(-2px);
+}
+
+.pagination .page-item.active .page-link {
+    background: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%);
+    color: #ffffff;
+    border-color: transparent;
+    box-shadow: 0 4px 14px rgba(99, 102, 241, 0.45);
+}
+
+.pagination .page-item.disabled .page-link {
+    background-color: rgba(30, 41, 59, 0.45);
+    color: #64748b;
+    border-color: rgba(148, 163, 184, 0.1);
+    pointer-events: none;
+}
+
+/* Tabla y controles del carrito adaptados al tema oscuro */
+.table,
+.table tbody,
+.table tr,
+.table th,
+.table td {
+    --bs-table-color: #f8fafc;
+    --bs-table-bg: transparent;
+    --bs-table-border-color: rgba(148, 163, 184, 0.16);
+    color: #f8fafc !important;
+}
+
+.table thead th {
+    color: #cbd5e1 !important;
+    background-color: rgba(15, 23, 42, 0.65) !important;
+}
+
+.table td .text-muted,
+.table td small {
+    color: #94a3b8 !important;
+}
+
+.table td .input-group-text,
+.table td span.px-2,
+.table td span.px-3 {
+    background-color: #0f172a !important;
+    color: #f8fafc !important;
+    border-color: rgba(148, 163, 184, 0.25) !important;
 }
