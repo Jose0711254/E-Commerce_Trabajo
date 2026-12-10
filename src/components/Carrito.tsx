@@ -17,6 +17,7 @@ export default function Carrito({
   eliminarDelCarrito,
   vaciarCarrito,
   precioTotal,
+  finalizarCompra,
 }: CarritoProps) {
   return (
     <div>
@@ -100,7 +101,7 @@ export default function Carrito({
                 <div className="fs-4">
                   Precio Total: <strong className="text-primary">{precioTotal.toFixed(2)} €</strong>
                 </div>
-                <button className="btn btn-success btn-lg" onClick={() => alert('¡Pedido realizado con éxito! (Simulación)')}>
+                <button className="btn btn-success btn-lg" onClick={finalizarCompra}>
                   Finalizar Compra
                 </button>
               </div>
