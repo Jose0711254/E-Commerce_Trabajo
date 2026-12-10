@@ -7,6 +7,7 @@ interface CarritoProps {
   eliminarDelCarrito: (idProducto: number, nombreProducto: string) => void;
   vaciarCarrito: () => void;
   precioTotal: number;
+  finalizarCompra: () => void;
 }
 
 export default function Carrito({

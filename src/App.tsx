@@ -77,6 +77,11 @@ export default function App() {
         mostrarAviso("Se han vaciado todos los productos del carrito.", "warning"); // 🔴
     };
 
+    const finalizarCompra = () => {
+        setCarrito([]);
+        mostrarAviso("¡Pedido realizado con éxito! (Simulación)", "success"); // 🔴
+    };
+
     const totalUnidadesCarrito = carrito.reduce((acc, item) => acc + item.cantidad, 0);
     const precioTotalCarrito = carrito.reduce((acc, item) => acc + item.producto.precio * item.cantidad, 0);
 
@@ -103,6 +108,7 @@ export default function App() {
                         eliminarDelCarrito={eliminarDelCarrito}
                         vaciarCarrito={vaciarCarrito}
                         precioTotal={precioTotalCarrito}
+                        finalizarCompra={finalizarCompra}
                     />
                 )}
             </main>
