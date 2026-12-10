@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import productosData from './data/productos.json';
 import { Producto, ItemCarrito, PaginaActual } from './types';
 import Navbar from './components/Navbar';
@@ -8,9 +8,30 @@ import Detalle from './components/Detalle';
 import Carrito from './components/Carrito';
 import './App.css';
 
+type TipoAviso = "info" | "success" | "warning";
+
+interface AvisoWeb {
+    mensaje: string;
+    tipo: TipoAviso;
+}
 
 
 export default function App() {
+    const [aviso, setAviso] = useState<AvisoWeb | null>(null);
+    const toastTimerRef = useRef<number | null>(null);
+
+    const mostrarAviso = (mensaje: string, tipo: TipoAviso = "info") => {
+        setAviso({ mensaje, tipo });
+
+        if (toastTimerRef.current !== null) {
+            window.clearTimeout(toastTimerRef.current);
+        }
+
+        toastTimerRef.current = window.setTimeout(() => {
+            setAviso(null);
+        }, 3000);
+    };
+
     const [pagina, setPagina] = useState<PaginaActual>('inicio');
     const [productoSeleccionado, setProductoSeleccionado] = useState<Producto | null>(null);
     const [carrito, setCarrito] = useState<ItemCarrito[]>([]);
@@ -33,7 +54,7 @@ export default function App() {
             }
             return [...anterior, { producto: prod, cantidad: 1 }];
         });
-        alert(`¡"${prod.nombre}" se ha añadido al carrito!`);
+        mostrarAviso(`¡"${prod.nombre}" se ha añadido al carrito!`, "success");
     };
 
     const cambiarCantidad = (idProducto: number, cambio: number) => {
@@ -47,15 +68,13 @@ export default function App() {
     };
 
     const eliminarDelCarrito = (idProducto: number, nombreProducto: string) => {
-        if (window.confirm(`¿Estás seguro de que quieres eliminar "${nombreProducto}" del carrito?`)) {
-            setCarrito((anterior) => anterior.filter((item) => item.producto.id !== idProducto));
-        }
+        setCarrito((anterior) => anterior.filter((item) => item.producto.id !== idProducto)); // 🔴
+        mostrarAviso(`Se ha eliminado "${nombreProducto}" del carrito.`, "warning"); // 🔴
     };
 
     const vaciarCarrito = () => {
-        if (window.confirm('¿Estás seguro de que deseas vaciar todos los productos del carrito?')) {
-            setCarrito([]);
-        }
+        setCarrito([]);
+        mostrarAviso("Se han vaciado todos los productos del carrito.", "warning"); // 🔴
     };
 
     const totalUnidadesCarrito = carrito.reduce((acc, item) => acc + item.cantidad, 0);
@@ -93,6 +112,20 @@ export default function App() {
                     © 2026 GameShop DAW - Aplicación Web con React, TypeScript y Bootstrap 5
                 </div>
             </footer>
+
+
+            {aviso && (
+                <div className={`toast-web toast-web--${aviso.tipo}`} role="status" aria-live="polite">
+                    <span>{aviso.mensaje}</span>
+                    <button
+                        type="button"
+                        className="btn-close btn-close-white btn-sm"
+                        aria-label="Cerrar"
+                        onClick={() => setAviso(null)}
+                    />
+                </div>
+            )}
+
         </div>
     );
 }
