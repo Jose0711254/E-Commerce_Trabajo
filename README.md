@@ -4,15 +4,14 @@ Aplicación web de comercio electrónico desarrollada con **React**, **TypeScrip
 
 ---
 
-## 📋 Índice
+## 🛠️ Tecnologías utilizadas
 
-1. [Funcionalidades principales](#funcionalidades-principales)
-2. [Arquitectura y organización del proyecto](#arquitectura-y-organización-del-proyecto)
-3. [Tecnologías y herramientas](#tecnologías-y-herramientas)
-4. [Instalación y configuración paso a paso](#instalación-y-configuración-paso-a-paso)
-5. [Ejecución y compilación](#ejecución-y-compilación)
-6. [Diseño responsive y experiencia de usuario](#diseño-responsive-y-experiencia-de-usuario)
-7. [Notas académicas y ampliación](#notas-académicas-y-ampliación)
+- **React**: Construcción de la interfaz mediante componentes y gestión del estado de navegación y carrito.
+- **TypeScript**: Tipado estático de datos (`Producto`, `ItemCarrito`, `PaginaActual`) y props entre componentes.
+- **Bootstrap 5**: Maquetación responsive, rejilla, tablas, botones y componentes base.
+- **CSS personalizado (`src/App.css`)**: Estilos propios, modo oscuro y ajustes visuales de la interfaz.
+- **Vite**: Entorno de desarrollo rápido y empaquetado de la aplicación.
+- **Node.js y npm**: Entorno de ejecución y gestor de paquetes para instalar dependencias y lanzar los scripts del proyecto.
 
 ---
 
